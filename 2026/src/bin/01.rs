@@ -6,13 +6,8 @@ fn main() {
     data.lines()
         .map(|x| x.parse::<usize>().unwrap())
         .for_each(|x| *m.entry(x).or_insert(0) += 1);
-    let mut max = 0;
-    let mut curr_val = 0;
-    for (n, c) in m.iter() {
-        if *c > max {
-            curr_val = *n;
-            max = *c;
-        }
-    }
-    println!("{}", 0);
+    let mut mv: Vec<(&usize, &usize)> = m.iter().collect();
+    mv.sort_by_key(|&(_, b)| std::cmp::Reverse(b));
+    let part_1: usize = mv.iter().take(3).map(|&(a, _)| a).product();
+    println!("{}", part_1);
 }
